@@ -2,24 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Study Hub - Dashboard</title>
+  <title>Study Hub</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background: #0f1117; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f1117; color: #ffffff; display: flex; flex-direction: column; height: 100vh; }
     nav { background: #1a1d27; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2d3748; }
     .logo { font-size: 20px; font-weight: bold; color: #00b06f; }
-    .nav-links button { background: none; border: none; color: #cbd5e1; margin: 0 10px; font-size: 16px; cursor: pointer; padding: 8px 12px; border-radius: 6px; }
+    .nav-links button { background: none; border: none; color: #cbd5e1; margin: 0 8px; font-size: 16px; cursor: pointer; padding: 8px 12px; border-radius: 6px; }
     .nav-links button:hover, .nav-links button.active { background: #2d3748; color: #fff; }
     .cloak-btn { background: #00b06f !important; color: #fff !important; font-weight: bold; }
     .container { flex: 1; padding: 30px; overflow-y: auto; display: none; }
     .container.active { display: block; }
-    .search-box { max-width: 600px; margin: 80px auto; text-align: center; }
-    .search-box input { width: 80%; padding: 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 16px; }
-    .search-box button { padding: 14px 20px; border-radius: 8px; border: none; background: #00b06f; color: white; font-weight: bold; cursor: pointer; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; margin-top: 20px; }
-    .card { background: #1e293b; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: 0.2s; border: 1px solid #334155; }
-    .card:hover { transform: translateY(-4px); border-color: #00b06f; }
-    .chat-box { max-width: 700px; margin: 0 auto; background: #1e293b; border-radius: 10px; padding: 20px; height: 70vh; display: flex; flex-direction: column; }
+    .card { background: #1e293b; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; border: 1px solid #334155; }
+    .card:hover { border-color: #00b06f; }
+    .chat-box { max-width: 600px; margin: 0 auto; background: #1e293b; border-radius: 10px; padding: 20px; height: 65vh; display: flex; flex-direction: column; }
     .messages { flex: 1; overflow-y: auto; border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 10px; }
     .chat-input { display: flex; gap: 10px; }
     .chat-input input { flex: 1; padding: 12px; border-radius: 6px; border: none; background: #0f1117; color: white; }
@@ -30,39 +27,30 @@
   <nav>
     <div class="logo">Study Hub</div>
     <div class="nav-links">
-      <button class="active" onclick="showTab('browser', this)">Web Proxy</button>
-      <button onclick="showTab('games', this)">HTML5 Games</button>
-      <button onclick="showTab('chat', this)">Live Chat</button>
+      <button class="active" onclick="showTab('home', this)">Home</button>
+      <button onclick="showTab('games', this)">Games</button>
+      <button onclick="showTab('chat', this)">Chat</button>
       <button class="cloak-btn" onclick="openCloak()">Cloak Tab</button>
     </div>
   </nav>
 
-  <!-- Web Proxy Tab -->
-  <div id="browser" class="container active">
-    <div class="search-box">
-      <h2>Private Web Search</h2>
-      <p style="color:#94a3b8; margin: 10px 0 20px;">Enter a URL or search term (Backend proxy connects in Step 3)</p>
-      <input type="text" id="urlInput" placeholder="https://example.com or search...">
-      <button onclick="alert('Proxy backend will be connected in Step 3!')">Go</button>
-    </div>
+  <div id="home" class="container active">
+    <h1>Welcome to Study Hub</h1>
+    <p style="color:#94a3b8; margin-top:10px;">Your website is online! Use the tabs above to switch sections or click Cloak Tab to hide the URL.</p>
   </div>
 
-  <!-- HTML5 Games Tab -->
   <div id="games" class="container">
-    <h2>HTML5 Games Library</h2>
+    <h2>Games</h2>
     <div class="grid">
-      <div class="card" onclick="alert('Add game file/embed link here!')"><h3>Slope</h3><p style="color:#94a3b8; font-size:13px;">3D Runner</p></div>
-      <div class="card" onclick="alert('Add game file/embed link here!')"><h3>1v1.LOL</h3><p style="color:#94a3b8; font-size:13px;">Shooter / Builder</p></div>
-      <div class="card" onclick="alert('Add game file/embed link here!')"><h3>Retro Bowl</h3><p style="color:#94a3b8; font-size:13px;">Sports</p></div>
-      <div class="card" onclick="alert('Add game file/embed link here!')"><h3>Drive Mad</h3><p style="color:#94a3b8; font-size:13px;">Driving</p></div>
+      <div class="card"><h3>Game 1</h3><p style="color:#94a3b8; font-size:13px;">Ready to add</p></div>
+      <div class="card"><h3>Game 2</h3><p style="color:#94a3b8; font-size:13px;">Ready to add</p></div>
     </div>
   </div>
 
-  <!-- Live Chat Tab -->
   <div id="chat" class="container">
     <div class="chat-box">
       <div class="messages" id="msgList">
-        <p><strong style="color:#00b06f;">System:</strong> Welcome to the room! Connect a live chat widget or Socket.io server in Step 3.</p>
+        <p><strong style="color:#00b06f;">System:</strong> Chat room ready.</p>
       </div>
       <div class="chat-input">
         <input type="text" id="chatInput" placeholder="Type a message...">
@@ -82,12 +70,7 @@
     function openCloak() {
       const win = window.open('about:blank', '_blank');
       const iframe = win.document.createElement('iframe');
-      iframe.style.width = '100%';
-      iframe.style.height = '100%';
-      iframe.style.border = 'none';
-      iframe.style.position = 'fixed';
-      iframe.style.top = '0';
-      iframe.style.left = '0';
+      iframe.style.cssText = 'width:100%; height:100%; border:none; position:fixed; top:0; left:0;';
       iframe.src = window.location.href;
       win.document.body.appendChild(iframe);
     }
